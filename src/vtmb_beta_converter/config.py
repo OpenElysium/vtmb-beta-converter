@@ -60,6 +60,6 @@ def launcher(target, start):
     (target / "Play.cmd").write_text(
         '@echo off\nsetlocal\ncd /d "%~dp0.." || exit /b 2\n'
         "if not exist Vampire.exe (echo Put this mod beside Vampire.exe & pause & exit /b 2)\n"
-        f"Vampire.exe -game {target.name} -window -w 1024 -h 768 -console +map {start}\n",
+        f"Vampire.exe -game {target.name} -window -w 1024 -h 768 +map {start}\n",
         encoding="ascii",
     )

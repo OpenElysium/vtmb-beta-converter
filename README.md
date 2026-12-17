@@ -44,16 +44,16 @@ uv manages Python 3.15. The converter only uses the standard library. The game d
 
 ## Play a map
 
-For the UP example, open `D:\Games\Bloodlines\Beta_2004-02-01_UP\Play.cmd`. It opens the configured map in a 1024×768 window. Press Enter if UP waits at the loading screen. For a different map, open `maps.txt` in the mod folder and use a name from that list in the game console, for example `map diner_interior`.
+For the UP example, open `D:\Games\Bloodlines\Beta_2004-02-01_UP\Play.cmd`. It opens the configured map in a 1024×768 window. Press Enter if UP waits at the loading screen. For a different map, open `maps.txt` in the mod folder and change the name after `+map` in `Play.cmd`. With the developer console enabled, you can also enter `map diner_interior`.
 
 You can also launch directly from the game directory. Pick the command for your installation.
 
 ```powershell
 # Retail with UP
-.\Vampire.exe -game Beta_2004-02-01_UP -window -w 1024 -h 768 -console +map asylum_interior
+.\Vampire.exe -game Beta_2004-02-01_UP -window -w 1024 -h 768 +map asylum_interior
 
 # Open Elysium
-.\Vampire.exe -game Beta_2004-01-26 -window -w 1024 -h 768 -console +map diner_interior
+.\Vampire.exe -game Beta_2004-01-26 -window -w 1024 -h 768 +map diner_interior
 ```
 
 The converter generates a `gameinfo.txt` in each mod. For UP the search order is the converted folder, then `Unofficial_Patch`, then `Vampire`. The OE example uses the converted folder and `Vampire`. A missing start map falls back to the first available map with a console-safe name. Keep the generated folder name when moving a mod.

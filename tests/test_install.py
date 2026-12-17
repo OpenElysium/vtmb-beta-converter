@@ -39,7 +39,7 @@ class InstallTests(unittest.TestCase):
             mod = self.game / f"Beta_{date}"
             self.assertTrue((mod / "cfg").is_dir())
             self.assertIn(
-                f"-game Beta_{date} -window -w 1024 -h 768 -console +map yard",
+                f"-game Beta_{date} -window -w 1024 -h 768 +map yard",
                 (mod / "Play.cmd").read_text(),
             )
             self.assertNotIn("Unofficial_Patch", (mod / "gameinfo.txt").read_text())
