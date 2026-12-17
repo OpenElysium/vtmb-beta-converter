@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+out/
+.ruff_cache/
+*.local.toml
+Converted*/
+Beta_*/
+*.vpk
+*.bsp
+*.mdl
+*.vtx
+*.phy
+*.vtf
+*.tth
+*.ttz
+*.tga

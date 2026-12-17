@@ -1,0 +1,7 @@
+# Copy to converter.local.toml. Single quotes keep Windows backslashes literal.
+# Give one or more build folders, or the folder containing the builds.
+betas = ['D:\BloodlinesBetas\2004-01-26', 'D:\BloodlinesBetas\2004-02-01']
+game_root = 'D:\Games\Bloodlines'
+# Remove the following line to use the base game through Open Elysium.
+unofficial_patch = 'D:\Games\Bloodlines\Unofficial_Patch'
+start_map = 'asylum_interior'
