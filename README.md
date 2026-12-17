@@ -6,6 +6,16 @@ Bring your own prototype files and installed game. The converter reads the origi
 
 This is an experimental asset converter. Maps can render while quests, AI and scripted events fail. Use a separate save for each mod.
 
+## Portable download for Windows x64
+
+[Download the v0.1.0 ZIP](https://github.com/OpenElysium/vtmb-beta-converter/releases/download/v0.1.0/vtmb-beta-converter-0.1.0-win64.zip) and extract it. Python is included.
+
+1. Drag the folder containing a prototype's `Vampire.exe` onto `Convert.cmd` for OE or `Convert with UP.cmd` for retail with UP.
+2. Open the new `Converted` directory next to the input folder. Copy the entire `Beta_...` directory beside your installed game's `Vampire.exe`.
+3. Open `Play.cmd` inside the mod. The default map is Asylum. See [Play a map](#play-a-map) to change it.
+
+For automatic installation, copy `converter.example.toml` to `converter.local.toml`, edit the paths as shown below and run `.\Convert.cmd --config converter.local.toml` from the extracted directory in PowerShell.
+
 ## Install from source on Windows
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and download or clone this repository. In PowerShell, open the project directory and run
@@ -89,7 +99,7 @@ The converter excludes executables, game DLLs, Python scripts, dialogues and gam
 
 Both builds lack a matching VTX for `models/error.mdl` and have incompatible topology for `models/character/monster/undead/male2/undead_male2.mdl`. The converter skips both bundles. Counts describe file conversion. Only selected levels were tested in game.
 
-Windowed smoke tests reached the January Asylum and February diner, Santa Monica and yard in OE main x86 Release. The January diner and February Asylum also rendered on retail 1.2 with UP 12.0. These tests did not cover the unpatched executable, every map or campaign play.
+Windowed smoke tests reached the January Asylum and February diner, Santa Monica and yard in OE main x86 Release. The January diner and February Asylum also rendered on retail 1.2 with UP 12.0. Both engines rendered February maps `warr_scripted_1`, `la_exterior` and `oceanhouse_interior`. OE also rendered `la`, `lanew` and `sea_cave`. UP logged skipped entity baselines in LA Exterior and Ocean House, so some objects may be missing or behave incorrectly. These tests did not cover the unpatched executable, every map or campaign play.
 
 ## Development
 
