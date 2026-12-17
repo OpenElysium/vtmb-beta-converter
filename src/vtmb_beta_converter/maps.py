@@ -65,7 +65,7 @@ def terrain(lumps):
     lumps[48] = bytes(tris * 2)
 
 
-def game_lump(raw, old, new):
+def game_lump(raw, old, new, refs=None):
     result = bytearray(raw)
     (count,) = struct.unpack_from("<i", raw)
     if not 0 <= count <= (len(raw) - 4) // 16:
@@ -74,6 +74,8 @@ def game_lump(raw, old, new):
         key, _flags, version, pos, size = struct.unpack_from("<4sHHii", raw, j)
         if size and not (old <= pos <= pos + size <= old + len(raw)):
             raise ValueError("game lump outside container")
+        if refs and size and key in (b"prps", b"prpd"):
+            refs.dictionary(result, pos - old, size)
         if pos:
             struct.pack_into("<i", result, j + 8, pos - old + new)
         if key == b"prps" and version == 3:
@@ -103,7 +105,7 @@ def dust_sprites(entities):
     return re.sub(rb"\{[^{}]*\}", fix, entities)
 
 
-def convert(data):
+def convert(data, refs=None):
     magic, version = struct.unpack_from("<4si", data)
     if len(data) < 1036 or magic != b"VBSP" or version not in (16, 17):
         raise ValueError("expected prototype BSP 16 or 17")
@@ -116,6 +118,8 @@ def convert(data):
             raise ValueError(f"lump {j} outside BSP")
         lumps.append(data[pos : pos + size])
     lumps[0] = dust_sprites(lumps[0])
+    if refs:
+        lumps[0] = refs.entities(lumps[0])
     if version == 16:
         for j in (7, 27):
             lumps[j] = faces16(lumps[j])
@@ -135,7 +139,7 @@ def convert(data):
         raw = lumps[j]
         out.extend(bytes(-len(out) % 4))
         if j == 35 and raw:
-            raw = game_lump(raw, struct.unpack_from("<I", data, 568)[0], len(out))
+            raw = game_lump(raw, struct.unpack_from("<I", data, 568)[0], len(out), refs)
         struct.pack_into("<II", out, 8 + 16 * j, len(out) if raw else 0, len(raw))
         out.extend(raw)
     return bytes(out)

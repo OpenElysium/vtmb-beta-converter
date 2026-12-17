@@ -8,7 +8,7 @@ This is an experimental asset converter. Maps can render while quests, AI and sc
 
 ## Portable download for Windows x64
 
-[Download the v0.1.0 ZIP](https://github.com/OpenElysium/vtmb-beta-converter/releases/download/v0.1.0/vtmb-beta-converter-0.1.0-win64.zip) and extract it. Python is included.
+[Download the v0.1.1 ZIP](https://github.com/OpenElysium/vtmb-beta-converter/releases/download/v0.1.1/vtmb-beta-converter-0.1.1-win64.zip) and extract it. Python is included.
 
 1. Drag the folder containing a prototype's `Vampire.exe` onto `Convert.cmd` for OE or `Convert with UP.cmd` for retail with UP.
 2. Open the new `Converted` directory next to the input folder. Copy the entire `Beta_...` directory beside your installed game's `Vampire.exe`.
@@ -80,6 +80,14 @@ uv run vtmb-beta-converter 'D:\BloodlinesBetas\2004-02-01' 'D:\OneMap' --only ma
 ```
 
 Copy the generated `Beta_...` folder beside `Vampire.exe` to install. A filtered export only contains the matching inputs and their direct file siblings. Use a full conversion to get map dependencies.
+
+## Updating from v0.1.0
+
+Regenerate the mod from your original prototype files. The changes affect both maps and models. Back up your old mod and its reports first, including any saves. You can also convert into a new staging folder and compare the results before replacing anything.
+
+The converter checks model paths in map entities and static and detail prop dictionaries. It preserves existing paths and searches the same build and model category for unambiguous replacements. Each replacement must have a convertible MDL and VTX bundle. The report's `map_models` section lists the old path, replacement and reference count for each affected map. A null replacement means the original reference was kept. Files supplied by the parent game can still load there.
+
+Both versions of `girlsgirlsgirls` now have 63 corrected model references. The cinematic model also searches the relocated material directory. All four rooms rendered textured characters on the January build in OE Release and the February build in retail with UP. The starting hallway itself is empty.
 
 ## What converts
 

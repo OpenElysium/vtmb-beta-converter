@@ -1,6 +1,6 @@
 [project]
 name = "vtmb-beta-converter"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convert Bloodlines prototype assets to retail Open Elysium formats"
 readme = "README.md"
 requires-python = ">=3.15"

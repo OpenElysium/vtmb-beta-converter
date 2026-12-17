@@ -296,9 +296,52 @@ class Studio:
         return bytes(o)
 
 
+def material_paths(data, entries):
+    """Append matching NPC material directories after the original search paths."""
+
+    def string(pos):
+        return (
+            data[pos : data.index(b"\0", pos)]
+            .decode("latin1")
+            .replace("\\", "/")
+            .lower()
+        )
+
+    count, start = struct.unpack_from("<ii", data, 300)
+    offsets = [integer(data, p) for p in span(data, start, count, 4)]
+    folders = [string(p).rstrip("/") + "/" for p in offsets]
+    prefix = "models/character/npc/"
+    additional = []
+    for folder in folders:
+        if not folder.startswith(prefix):
+            continue
+        tail = folder[len(prefix) :]
+        if not tail or tail.startswith(("common/", "unique/")):
+            continue
+        candidate = prefix + "common/" + tail
+        if candidate in folders or candidate in additional:
+            continue
+        for pos in span(data, integer(data, 296), integer(data, 292), 20):
+            name = string(pos + integer(data, pos)) + ".vmt"
+            if "materials/" + candidate + name in entries:
+                additional.append(candidate)
+                break
+    if not additional:
+        return data
+    out = bytearray(data)
+    for folder in additional:
+        offsets.append(len(out))
+        out.extend(folder.encode("latin1") + b"\0")
+    out.extend(bytes(-len(out) % 4))
+    struct.pack_into("<ii", out, 300, len(offsets), len(out))
+    out.extend(struct.pack(f"<{len(offsets)}i", *offsets))
+    put(out, 140, len(out))
+    return bytes(out)
+
+
 def bundle(base, raw, entries):
     model = Studio(raw)
-    result = {base + ".mdl": model.build()}
+    result = {base + ".mdl": material_paths(model.build(), entries)}
     for ext in (".dx80.vtx", ".dx7_2bone.vtx"):
         if base + ext in entries:
             result[base + ext] = topology.convert(

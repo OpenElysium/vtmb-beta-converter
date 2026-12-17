@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import config, maps, models, textures
 from .packs import assets
+from .references import MapReferences, ModelIndex
 
 GROUPS = {
     "maps": (".bsp",),
@@ -33,7 +34,7 @@ def gameinfo(up=False):
     )
 
 
-def convert_one(name, entries, warnings):
+def convert_one(name, entries, warnings, refs=None):
     raw = entries[name].read()
     base, ext = name.rsplit(".", 1)
     if ext == "vtf":
@@ -49,7 +50,7 @@ def convert_one(name, entries, warnings):
             warnings[name] = f"Truncated top mip removed. Recovered {w}x{h}."
         return {base + ".tth": header, base + ".ttz": payload}
     if ext == "bsp":
-        output = maps.convert(raw)
+        output = maps.convert(raw, refs)
         if (
             struct.unpack_from("<i", raw, 4)[0] == 16
             and struct.unpack_from("<I", raw, 428)[0]
@@ -129,6 +130,8 @@ def process(source, target, types, match, up=False, start="asylum_interior"):
     errors = {}
     warnings = {}
     versions = Counter()
+    model_index = ModelIndex(entries)
+    references = {}
     (target / "gameinfo.txt").write_text(gameinfo(up), encoding="ascii")
     with target.with_suffix(".jsonl").open("x", encoding="utf8") as log:
         for j, name in enumerate(names):
@@ -139,7 +142,10 @@ def process(source, target, types, match, up=False, start="asylum_interior"):
                     versions[
                         f"{name[-3:]} {struct.unpack_from('<i', entries[name].read(8), 4)[0]}"
                     ] += 1
-                outputs = convert_one(name, entries, warnings)
+                refs = MapReferences(model_index) if name.endswith(".bsp") else None
+                outputs = convert_one(name, entries, warnings, refs)
+                if refs and refs.changes:
+                    references[name] = refs.changes
             except (
                 ValueError,
                 struct.error,
@@ -169,6 +175,7 @@ def process(source, target, types, match, up=False, start="asylum_interior"):
         "written": counts,
         "warnings": warnings,
         "skipped": errors,
+        "map_models": references,
     }
     report = target.with_suffix(".json")
     report.write_text(json.dumps(summary, indent=2), encoding="utf8")
